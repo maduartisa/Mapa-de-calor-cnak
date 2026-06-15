@@ -5,7 +5,11 @@ import matplotlib.pyplot as plt
 # ============================
 # 1. Carregar dados
 # ============================
-df = pd.read_excel('mapa_calor_CNAK_v2.xlsx')
+# O arquivo disponível no workspace é CSV.
+try:
+    df = pd.read_csv('mapa_calor_CNAK_v3.CSV', sep=';', encoding='utf-8')
+except (FileNotFoundError, UnicodeDecodeError):
+    df = pd.read_csv('mapa_calor_CNAK_v3.CSV', sep=';', encoding='latin1')
 
 # extrair hora
 df['Hora'] = df['Horario'].str.split(':').str[0].astype(int)
